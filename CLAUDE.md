@@ -116,7 +116,7 @@ Plan détaillé (document de référence) : https://claude.ai/artifact/KkfUnKbSW
 
 - [x] Projet Maven initial (`pom.xml`, `.gitignore`)
 - [x] `CLAUDE.md`
-- [ ] Installer Maven en local et réussir un premier `mvn test`
+- [x] Installer Maven en local et réussir un premier `mvn test`
 - [ ] S0 : exercices Java, socle `core/`, premier test, CI
 
 Mets à jour cette liste à chaque PR.
