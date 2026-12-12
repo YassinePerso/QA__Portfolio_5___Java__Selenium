@@ -54,6 +54,15 @@ Environnement de l'élève : Linux, zsh (Oh My Zsh). **Maven n'est pas encore in
 
 Depuis Selenium 4.51, `ExpectedCondition` n'implémente plus `Function` de Guava : certains vieux tutos ne compilent plus.
 
+## Principe n°1 : au plus simple
+
+Tout ce qu'on génère (code, docs, config) reste **minimaliste et performant**.
+
+- Jamais plus compliqué que nécessaire : la solution la plus simple qui marche.
+- Pas de classe, d'abstraction, de dépendance ou d'option « au cas où ». On l'ajoute le jour où un vrai cas en a besoin.
+- Peu de lignes, des noms clairs, pas de code mort.
+- Simple ne veut pas dire fragile : une attente explicite nécessaire n'est pas de la complexité.
+
 ## Règles du code final
 
 Seuls les tests naïfs (`@Tag("naive")`) ont le droit de les enfreindre.
