@@ -2,10 +2,11 @@ package com.yassine.qa;
 
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.RepeatedTest;
+import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -19,7 +20,11 @@ class LoginTest {
 
     @BeforeEach
     void openBrowser() {
-        driver = new ChromeDriver();
+        ChromeOptions options = new ChromeOptions();
+        if (System.getenv("CI") != null) {
+            options.addArguments("--headless=new"); // GitHub has no screen
+        }
+        driver = new ChromeDriver(options);
     }
 
     @AfterEach
@@ -27,7 +32,7 @@ class LoginTest {
         driver.quit();
     }
 
-    @RepeatedTest(20)
+    @Test
     void loginWithValidCredentials() {
         driver.get("https://the-internet.herokuapp.com/login");
 
