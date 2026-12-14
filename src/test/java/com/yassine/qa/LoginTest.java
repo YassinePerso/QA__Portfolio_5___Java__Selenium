@@ -1,12 +1,8 @@
 package com.yassine.qa;
 
-import org.junit.jupiter.api.AfterEach;
-import org.junit.jupiter.api.BeforeEach;
+import com.yassine.qa.core.BaseTest;
 import org.junit.jupiter.api.Test;
 import org.openqa.selenium.By;
-import org.openqa.selenium.WebDriver;
-import org.openqa.selenium.chrome.ChromeDriver;
-import org.openqa.selenium.chrome.ChromeOptions;
 import org.openqa.selenium.support.ui.ExpectedConditions;
 import org.openqa.selenium.support.ui.WebDriverWait;
 
@@ -14,23 +10,7 @@ import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
-class LoginTest {
-
-    WebDriver driver;
-
-    @BeforeEach
-    void openBrowser() {
-        ChromeOptions options = new ChromeOptions();
-        if (System.getenv("CI") != null) {
-            options.addArguments("--headless=new"); // GitHub has no screen
-        }
-        driver = new ChromeDriver(options);
-    }
-
-    @AfterEach
-    void closeBrowser() {
-        driver.quit();
-    }
+class LoginTest extends BaseTest {
 
     @Test
     void loginWithValidCredentials() {
