@@ -1,26 +1,43 @@
 package com.yassine.qa;
 
-import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.RepeatedTest;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
+
+import java.time.Duration;
 
 import static org.assertj.core.api.Assertions.assertThat;
 
 class LoginTest {
 
-    @Test
+    WebDriver driver;
+
+    @BeforeEach
+    void openBrowser() {
+        driver = new ChromeDriver();
+    }
+
+    @AfterEach
+    void closeBrowser() {
+        driver.quit();
+    }
+
+    @RepeatedTest(20)
     void loginWithValidCredentials() {
-        WebDriver driver = new ChromeDriver();
         driver.get("https://the-internet.herokuapp.com/login");
 
         driver.findElement(By.id("username")).sendKeys("tomsmith");
         driver.findElement(By.id("password")).sendKeys("SuperSecretPassword!");
         driver.findElement(By.cssSelector("button[type='submit']")).click();
 
-        String message = driver.findElement(By.id("flash")).getText();
-        assertThat(message).contains("You logged into a secure area!");
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        String message = wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("flash"))).getText();
 
-        driver.quit();
+        assertThat(message).contains("You logged into a secure area!");
     }
 }
