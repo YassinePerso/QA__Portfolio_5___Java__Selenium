@@ -119,6 +119,6 @@ Plan détaillé (document de référence) : https://claude.ai/artifact/KkfUnKbSW
 - [x] Installer Maven en local et réussir un premier `mvn test`
 - [x] S0 : premier test de login (PR #2) + attente explicite (PR #3)
 - [x] S0 : CI GitHub Actions, Chrome headless
-- [ ] S0 : socle `core/` (DriverFactory, BaseTest)
+- [x] S0 : socle `core/` (DriverFactory, BaseTest) + CI Chrome et Firefox
 
 Mets à jour cette liste à chaque PR.
