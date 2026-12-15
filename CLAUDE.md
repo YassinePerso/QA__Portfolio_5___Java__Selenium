@@ -36,6 +36,8 @@ Chaque cas suit le même fil :
 3. la solution (dans le package `cases`) ;
 4. la **preuve** : nombre d'échecs sur 50 exécutions (`@RepeatedTest(50)`), avant et après.
 
+Les 50 exécutions servent **uniquement à produire la preuve**, une fois : le résultat va dans la fiche et dans `flakiness.csv`. Au quotidien (et en CI), les tests de `cases` sont en `@Test` (1 exécution). Les tests naïfs gardent `@RepeatedTest(50)` (ils sont exclus par défaut).
+
 Hors périmètre : parcours métier, performance, mobile (déjà couverts par d'autres portfolios).
 
 ## Stack
@@ -120,5 +122,6 @@ Plan détaillé (document de référence) : https://claude.ai/artifact/KkfUnKbSW
 - [x] S0 : premier test de login (PR #2) + attente explicite (PR #3)
 - [x] S0 : CI GitHub Actions, Chrome headless
 - [x] S0 : socle `core/` (DriverFactory, BaseTest) + CI Chrome et Firefox
+- [x] S1-01 : élément présent mais caché (50/50 → 0/50)
 
 Mets à jour cette liste à chaque PR.
