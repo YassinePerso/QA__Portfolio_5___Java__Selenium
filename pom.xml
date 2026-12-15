@@ -16,6 +16,8 @@
         <selenium.version>4.54.0</selenium.version>
         <junit.version>6.1.3</junit.version>
         <assertj.version>3.27.5</assertj.version>
+        <!-- Naive tests are meant to fail: skipped by default, run with -DexcludedGroups=none -->
+        <excludedGroups>naive</excludedGroups>
     </properties>
 
     <!-- Tools the project needs (Maven downloads them) -->
